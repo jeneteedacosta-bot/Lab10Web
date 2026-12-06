@@ -26,6 +26,7 @@ Aplikasi ini menerapkan konsep pemrograman berorientasi objek, modularisasi prog
 7. Menghapus barang.
 8. Routing halaman menggunakan index.php.
 9. Halaman 404 jika halaman tidak ditemukan.
+10.   <img width="942" height="425" alt="Screenshot 2026-12-05 230539" src="https://github.com/user-attachments/assets/929183af-601e-4504-a6bf-4cca63d73887" />
 <img width="948" height="813" alt="Screenshot 2026-12-05 221450" src="https://github.com/user-attachments/assets/e8e4b0d9-e8cc-41a9-9da9-b8192d1b55b8" />
 <img width="946" height="667" alt="Screenshot 2026-12-05 223754" src="https://github.com/user-attachments/assets/a3d5e458-5c88-48bc-8c75-b8abc804347b" />
 <img width="953" height="538" alt="Screenshot 2026-12-05 223935" src="https://github.com/user-attachments/assets/e1f04424-5ffd-472f-8a11-e6a3bf4dae67" />
