@@ -66,53 +66,146 @@ Sesuaikan host, username, password, dan nama database dengan konfigurasi XAMPP m
 
 <img width="267" height="1012" alt="Screenshot 2026-12-06 023501" src="https://github.com/user-attachments/assets/75367f89-238e-496e-b1c1-e843452cbd69" />
 
-## Struktur Folder
-```text
-lab10_php_oop/
-├── class/
-│   ├── Database.php
-│   └── Form.php
-├── module/
-│   ├── artikel/
-│   └── barang/
-│       ├── index.php
-│       ├── tambah.php
-│       ├── ubah.php
-│       └── hapus.php
-├── template/
-│   ├── header.php
-│   ├── sidebar.php
-│   └── footer.php
-├── ss/
-├── config.php
-├── index.php
-├── .htaccess
-└── README.md
-<img width="267" height="1012" alt="image" src="https://github.com/user-attachments/assets/8f5268b7-02ee-406a-ba32-dc5a6f17455a" />
+# LAB 11 – AUTENTIKASI DAN MANAJEMEN SESI PHP
 
-## Cara Menjalankan Aplikasi
-1. Jalankan Apache dan MySQL melalui XAMPP.
-2. Simpan folder project di dalam htdocs.
-3. Buat database db_barang melalui phpMyAdmin.
-4. Pastikan tabel data_barang sudah tersedia.
-5. Buka browser.
-6. Akses alamat berikut:
+## A. Deskripsi Praktikum
 
-http://localhost/lab10_php_oop/artikel/index
+Pada praktikum Lab 11 ini, dilakukan pengembangan aplikasi Modular PHP dari praktikum Lab 10 dengan menambahkan fitur autentikasi dan manajemen sesi. Fitur ini digunakan untuk mengatur proses registrasi, login, logout, serta pembatasan hak akses pengguna.
 
-Untuk membuka daftar barang:
+## B. Tujuan Praktikum
 
-http://localhost/lab10_php_oop/barang/index
+1. Memahami konsep autentikasi dan manajemen sesi PHP.
+2. Membuat fitur registrasi pengguna.
+3. Membuat fitur login dan logout.
+4. Menggunakan session untuk menyimpan informasi pengguna.
+5. Menerapkan pembatasan hak akses berdasarkan role pengguna.
 
-## Pengujian
-Pengujian aplikasi dilakukan dengan mencoba fitur:
-- Menampilkan daftar barang.
-- Menambahkan barang.
-- Mengubah data barang.
-- Menghapus barang.
-- Mengakses halaman yang tidak tersedia untuk menguji error 404.
+## C. Fitur yang Ditambahkan
 
-Seluruh dokumentasi pengujian disimpan dalam folder ss.
+1. **Registrasi:** Pengguna dapat membuat akun baru.
+2. **Login:** Pengguna dapat masuk menggunakan email dan password.
+3. **Logout:** Pengguna dapat keluar dari aplikasi.
+4. **Dashboard:** Halaman khusus pengguna yang sudah login.
+5. **Manajemen Sesi:** Menyimpan informasi pengguna selama login.
+6. **Hak Akses:** Membedakan pengguna dengan role User dan Admin.
+7. **Proteksi Halaman:** Membatasi akses halaman tertentu agar hanya dapat dibuka oleh pengguna yang memiliki izin.
 
-## Kesimpulan
-Melalui praktikum ini, saya mempelajari penerapan konsep OOP dalam PHP, penggunaan class dan object, pengelolaan database, serta pembuatan aplikasi modular dengan sistem routing.
+## D. Struktur Database
+
+Database yang digunakan adalah `latihan_oop`, dengan tabel `users` yang memiliki kolom:
+
+| No. | Nama Kolom | Keterangan |
+|---|---|---|
+| 1 | id | ID pengguna |
+| 2 | nama | Nama pengguna |
+| 3 | email | Email pengguna |
+| 4 | password_hash | Password yang sudah di-hash |
+| 5 | role | Hak akses pengguna |
+
+## E. File Tambahan Lab 11
+
+- `class/Auth.php`
+- `module/auth/register.php`
+- `module/auth/login.php`
+- `module/auth/logout.php`
+- `module/dashboard/index.php`
+
+## F. Pengujian Praktikum
+
+Pengujian dilakukan melalui browser dengan mencoba proses registrasi, login, logout, akses dashboard, serta pembatasan halaman berdasarkan hak akses User dan Admin.
+
+## G. Kesimpulan
+
+Melalui praktikum Lab 11, aplikasi Modular PHP dari Lab 10 berhasil dikembangkan dengan menambahkan fitur autentikasi, manajemen sesi, dan pembatasan hak akses. Dengan fitur tersebut, aplikasi dapat mengatur pengguna yang masuk serta membedakan hak akses antara User dan Admin.
+
+## H. Dokumentasi Screenshot
+
+Screenshot hasil praktikum Lab 11 disimpan dalam folder `ss_lab11`.
+# LAB 11 – AUTENTIKASI DAN MANAJEMEN SESI PHP
+
+## A. Deskripsi Praktikum
+
+Pada praktikum Lab 11 ini, dilakukan pengembangan aplikasi Modular PHP dari praktikum Lab 10 dengan menambahkan fitur autentikasi dan manajemen sesi. Fitur ini digunakan untuk mengatur proses registrasi, login, logout, serta pembatasan hak akses pengguna.
+
+## B. Tujuan Praktikum
+
+1. Memahami konsep autentikasi dan manajemen sesi PHP.
+2. Membuat fitur registrasi pengguna.
+3. Membuat fitur login dan logout.
+4. Menggunakan session untuk menyimpan informasi pengguna.
+5. Menerapkan pembatasan hak akses berdasarkan role pengguna.
+
+## C. Fitur yang Ditambahkan
+
+1. **Registrasi:** Pengguna dapat membuat akun baru.
+2. **Login:** Pengguna dapat masuk menggunakan email dan password.
+3. **Logout:** Pengguna dapat keluar dari aplikasi.
+4. **Dashboard:** Halaman khusus pengguna yang sudah login.
+5. **Manajemen Sesi:** Menyimpan informasi pengguna selama login.
+6. **Hak Akses:** Membedakan pengguna dengan role User dan Admin.
+7. **Proteksi Halaman:** Membatasi akses halaman tertentu agar hanya dapat dibuka oleh pengguna yang memiliki izin.
+
+## D. Struktur Database
+
+Database yang digunakan adalah `latihan_oop`, dengan tabel `users` yang memiliki kolom:
+
+| No. | Nama Kolom | Keterangan |
+|---|---|---|
+| 1 | id | ID pengguna |
+| 2 | nama | Nama pengguna |
+| 3 | email | Email pengguna |
+| 4 | password_hash | Password yang sudah di-hash |
+| 5 | role | Hak akses pengguna |
+
+## E. File Tambahan Lab 11
+
+- `class/Auth.php`
+- `module/auth/register.php`
+- `module/auth/login.php`
+- `module/auth/logout.php`
+- `module/dashboard/index.php`
+
+## F. Pengujian Praktikum
+
+Pengujian dilakukan melalui browser dengan mencoba proses registrasi, login, logout, akses dashboard, serta pembatasan halaman berdasarkan hak akses User dan Admin.
+
+## G. Kesimpulan
+
+Melalui praktikum Lab 11, aplikasi Modular PHP dari Lab 10 berhasil dikembangkan dengan menambahkan fitur autentikasi, manajemen sesi, dan pembatasan hak akses. Dengan fitur tersebut, aplikasi dapat mengatur pengguna yang masuk serta membedakan hak akses antara User dan Admin.
+
+## H. Dokumentasi Screenshot
+
+Screenshot hasil praktikum Lab 11 disimpan dalam folder `ss_lab11`.
+
+<img width="1916" height="687" alt="Screenshot 2026-12-13 192131" src="https://github.com/user-attachments/assets/5d21e87f-938c-40b9-b40a-a633820ad72f" />
+
+<img width="1917" height="1078" alt="Screenshot 2026-12-13 192437" src="https://github.com/user-attachments/assets/e326d9c9-690a-4b0b-b4de-faf9a6c74334" />
+
+<img width="557" height="626" alt="Screenshot 2026-12-13 192035" src="https://github.com/user-attachments/assets/9b81369e-dd49-4dbf-a015-99cf2e9599d2" />
+
+<img width="980" height="878" alt="Screenshot 2026-12-13 191926" src="https://github.com/user-attachments/assets/be86916f-4576-4a3b-8f39-2835512bd311" />
+
+<img width="715" height="618" alt="Screenshot 2026-12-13 191741" src="https://github.com/user-attachments/assets/12658243-6260-41bc-b94f-93baf7088af9" />
+<img width="760" height="513" alt="Screenshot 2026-12-13 191551" src="https://github.com/user-attachments/assets/ac79cc38-1fe7-480f-b704-be9b8f76db6b" />
+
+<img width="1913" height="790" alt="Screenshot 2026-12-13 190715" src="https://github.com/user-attachments/assets/331622d8-9779-430f-b2b8-30b384d3bb81" />
+
+<img width="1915" height="237" alt="Screenshot 2026-12-13 185936" src="https://github.com/user-attachments/assets/bc762a04-56f7-4ad7-a3db-d8113e532ad7" />
+
+<img width="1917" height="662" alt="Screenshot 2026-12-13 185621" src="https://github.com/user-attachments/assets/d0b72e7e-6141-4e1c-bc8a-33d62e1ebed6" />
+
+<img width="1912" height="635" alt="Screenshot 2026-12-13 185446" src="https://github.com/user-attachments/assets/c6acd98d-bd0e-4ca1-944e-c60af4895469" />
+
+<img width="1912" height="1147" alt="Screenshot 2026-12-13 180214" src="https://github.com/user-attachments/assets/7352b637-e567-4af6-a144-fb4d7a9c2acb" />
+
+
+<img width="1107" height="758" alt="Screenshot 2026-12-13 183417" src="https://github.com/user-attachments/assets/592e7281-24b5-4ea6-aebf-bb77c35e05ae" />
+
+
+<img width="487" height="498" alt="Screenshot 2026-12-13 180159" src="https://github.com/user-attachments/assets/d544322e-3905-438c-bd2b-42dd1a9aa6d3" />
+
+<img width="1917" height="617" alt="Screenshot 2026-12-13 185644" src="https://github.com/user-attachments/assets/d45b4691-5306-4d4f-840b-72caf3572145" />
+
+<img width="977" height="572" alt="Screenshot 2026-12-13 190830" src="https://github.com/user-attachments/assets/7b0b474e-207c-45f0-9e58-7c14d95bbfc8" />
+
+<img width="339" height="744" alt="WhatsApp Image 2026-12-13 at 19 32 04" src="https://github.com/user-attachments/assets/6c718182-f183-4d21-9b36-881430057f30" />
