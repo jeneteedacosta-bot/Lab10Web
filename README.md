@@ -209,3 +209,58 @@ Screenshot hasil praktikum Lab 11 disimpan dalam folder `ss_lab11`.
 <img width="977" height="572" alt="Screenshot 2026-12-13 190830" src="https://github.com/user-attachments/assets/7b0b474e-207c-45f0-9e58-7c14d95bbfc8" />
 
 <img width="339" height="744" alt="WhatsApp Image 2026-12-13 at 19 32 04" src="https://github.com/user-attachments/assets/6c718182-f183-4d21-9b36-881430057f30" />
+
+
+# LAB 12 – INTEGRASI API DAN WEB DINAMIS**
+
+## 1. Tujuan Praktikum
+Mempelajari integrasi API menggunakan PHP dan JavaScript Fetch API untuk mengambil serta mengirim data secara dinamis.
+
+## 2. Database
+- Database: `db_barang`
+- Tabel: `data_barang`
+- Kolom: `id`, `nama_barang`, `kategori`, `harga`, `stok`, `gambar`
+<img width="1917" height="1057" alt="Screenshot 2026-12-20 003119" src="https://github.com/user-attachments/assets/8ebdf31f-9e89-45d1-934b-29cfaf01d765" />
+<img width="1917" height="1086" alt="Screenshot 2026-12-20 131007" src="https://github.com/user-attachments/assets/b3decc65-d9aa-4f62-a4d4-4ade1b742477" />
+<img width="1906" height="1092" alt="Screenshot 2026-12-19 213843" src="https://github.com/user-attachments/assets/f49b7c29-f1e5-4ea7-991a-5af39eba6a99" />
+
+
+## 3. File yang Digunakan
+- `api/barang.php` – endpoint API untuk mengambil dan menambahkan data barang.
+- `module/barang/api-demo.php` – halaman demo integrasi API.
+- `assets/js/barang-api.js` – JavaScript Fetch API.
+- `index.php` – pengaturan route aplikasi.
+<img width="1907" height="1092" alt="Screenshot 2026-12-20 003846" src="https://github.com/user-attachments/assets/a2eaa3f4-c8f9-4e09-a0c6-9883b9401b09" />
+<img width="1917" height="401" alt="Screenshot 2026-12-19 214409" src="https://github.com/user-attachments/assets/e9b2bdc6-ca10-4cef-9849-163af89d2e55" />
+
+
+## 4. Metode API
+- **GET:** Mengambil daftar barang dari database.
+- **POST:** Menambahkan barang baru ke database.
+- **Autentikasi:** Pengiriman data POST memerlukan pengguna login.
+- **Validasi:** Memeriksa kelengkapan dan keabsahan data barang.
+<img width="1917" height="401" alt="Screenshot 2026-12-19 214409" src="https://github.com/user-attachments/assets/b95bbbbf-4a76-4df4-87a5-22aad122e54c" />
+<img width="1917" height="401" alt="Screenshot 2026-12-19 214409" src="https://github.com/user-attachments/assets/c0f46bb8-6962-4244-a27a-f5fed4a174f6" />
+<img width="760" height="513" alt="Screenshot 2026-12-13 191551" src="https://github.com/user-attachments/assets/a946f109-f69c-4107-ada2-49fa01e1fea4" />
+
+
+## 5. Pengujian
+Pengujian dilakukan dengan:
+1. Membuka endpoint API dan memastikan data JSON tampil.
+2. Menampilkan daftar barang menggunakan Fetch GET.
+3. Menambahkan barang menggunakan Fetch POST.
+4. Memastikan barang baru tersimpan di database.
+5. Menguji validasi ketika kolom wajib dikosongkan.
+6. Memastikan pengguna harus login sebelum menambahkan barang.
+<img width="760" height="513" alt="Screenshot 2026-12-13 191551" src="https://github.com/user-attachments/assets/709f90b5-dd7b-4e2f-9e86-584a70a1164b" />
+<img width="1907" height="1092" alt="Screenshot 2026-12-20 003846" src="https://github.com/user-attachments/assets/5190657d-f6f4-45df-b087-d727648e075d" />
+<img width="1907" height="1092" alt="Screenshot 2026-12-20 003846" src="https://github.com/user-attachments/assets/8cd8cd1f-cd43-4aab-990b-32cf0cead18a" />
+<img width="1913" height="1062" alt="Screenshot 2026-12-20 131449" src="https://github.com/user-attachments/assets/7cf2189c-2301-4392-bf74-7449b238671a" />
+<img width="760" height="513" alt="Screenshot 2026-12-13 191551" src="https://github.com/user-attachments/assets/4fe4aa96-f783-473d-bf18-077987adc86b" />
+
+
+## 6. Hasil Praktikum
+Integrasi API berhasil dilakukan. Data barang dapat diambil dari database dan ditampilkan secara dinamis menggunakan JavaScript Fetch API. Data barang baru juga berhasil dikirim menggunakan metode POST dan disimpan ke database.
+
+## 7. Kesimpulan
+Praktikum 12 memberikan pemahaman mengenai penggunaan API, metode HTTP GET dan POST, JavaScript Fetch API, validasi data, serta autentikasi pengguna dalam aplikasi web PHP.
