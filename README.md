@@ -264,3 +264,245 @@ Integrasi API berhasil dilakukan. Data barang dapat diambil dari database dan di
 
 ## 7. Kesimpulan
 Praktikum 12 memberikan pemahaman mengenai penggunaan API, metode HTTP GET dan POST, JavaScript Fetch API, validasi data, serta autentikasi pengguna dalam aplikasi web PHP.
+
+
+# HASIL PRAKTIKUM 13 – TESTING, DEBUGGING, EVALUASI PERFORMA DAN USABILITY
+
+## 1. Deskripsi Praktikum
+
+Praktikum 13 bertujuan untuk melakukan pengujian aplikasi web, debugging, evaluasi performa, dan usability pada project Lab10Web yang telah dikembangkan pada praktikum sebelumnya.
+
+Pada praktikum ini dilakukan penambahan fitur Pagination dan pencarian data barang berbasis AJAX menggunakan Fetch API.
+
+## 2. Lingkungan Pengujian
+
+| Komponen | Keterangan |
+|---|---|
+
+| Web Server | XAMPP Apache |
+| Database | MySQL |
+| Versi PHP | 8.0.30 |
+| Browser | Google Chrome |
+| Code Editor | Visual Studio Code |
+| Database Barang | db_barang |
+| Tabel Barang | data_barang |
+| URL Project | http://localhost/lab10_php_oop/ |
+<img width="1911" height="1093" alt="Screenshot 2026-12-27 185003" src="https://github.com/user-attachments/assets/306fe707-c734-4816-873f-e83fb564551b" />
+
+<img width="815" height="532" alt="Screenshot 2026-12-19 203312" src="https://github.com/user-attachments/assets/0758048e-a106-4497-b18d-2a9731291699" />
+<img width="1916" height="412" alt="image" src="https://github.com/user-attachments/assets/255fdf50-00f2-459c-a202-133a20378afa" />
+<img width="302" height="1072" alt="image" src="https://github.com/user-attachments/assets/64e27017-71d7-4af3-8d04-5d5cb11c0141" />
+
+
+## 3. Implementasi Pagination dan AJAX
+
+Fitur yang diterapkan pada halaman daftar barang meliputi:
+
+
+1. Pencarian barang berdasarkan nama barang.
+ <img width="1917" height="690" alt="Screenshot 2026-12-27 183326" src="https://github.com/user-attachments/assets/1f37dd65-9581-4f30-b13a-dbc2997c578f" />
+
+2. Penggunaan Fetch API untuk mengambil data tanpa reload halaman.
+<img width="1912" height="1095" alt="Screenshot 2026-12-27 175404" src="https://github.com/user-attachments/assets/c23a3614-ab44-42fd-a92e-e9cc6f0a16ef" />
+<img width="1917" height="1093" alt="Screenshot 2026-12-27 175010" src="https://github.com/user-attachments/assets/5f71aa26-b894-4a00-a8d1-92f59a6a14ee" />
+
+3.Penanganan kondisi data kosong dan kegagalan request.
+<img width="1917" height="657" alt="Screenshot 2026-12-27 183352" src="https://github.com/user-attachments/assets/119b5b89-6396-4d9f-a945-18da3f35203c" />
+
+4. Validasi sesi login sebelum mengakses endpoint API.
+
+### File yang dibuat dan diubah
+
+| File | Keterangan |
+|---|---|
+| `class/Database.php` | Menambahkan fungsi pagination dan pencarian |
+<img width="1917" height="860" alt="Screenshot 2026-12-27 182909" src="https://github.com/user-attachments/assets/40b71998-cb46-4d04-b941-2895be42414d" />
+
+
+### URL API
+
+`http://localhost/lab10_php_oop/api/barang-list.php`
+
+Contoh parameter pencarian:
+
+`http://localhost/lab10_php_oop/api/barang-list.php?q=mouse&page=1`
+
+## 4. Hasil Pengujian API
+
+Endpoint API berhasil mengembalikan data barang dalam format JSON.
+
+Data yang berhasil ditampilkan:
+<img width="1843" height="430" alt="Screenshot 2026-12-27 151242" src="https://github.com/user-attachments/assets/f0e0ff96-ad5a-4043-a2d0-c561841d331c" />
+
+| ID | Nama Barang | Kategori | Harga | Stok |
+|---|---|---|---:|---:|
+| 6 | headset werles | elektronik | Rp1.000.000 | 2 |
+<img width="1843" height="430" alt="Screenshot 2026-12-27 151242" src="https://github.com/user-attachments/assets/0809dce5-df17-4883-83fb-81a1ed8b6dbe" />
+
+| 5 | earphone | elektronik | Rp400.000 | 12 |
+| 4 | mouse wireless | elektronik | Rp90.000 | 20 |
+
+Hasil pagination:
+- Current Page: 1
+- Per Page: 10
+- Total Data: 3
+- Total Pages: 1
+- Status API: Berhasil (`success: true`)
+
+## 5. Hasil Pengujian Fungsional AJAX
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan | Status |
+|---|---|---|---|
+
+| AJ-02 | Klik halaman berikutnya | Data halaman berikutnya tampil | Belum diuji karena data hanya 3 |
+| AJ-03 | Klik halaman sebelumnya | Kembali ke halaman sebelumnya | Belum diuji karena hanya 1 halaman |
+| AJ-04 | Pencarian barang yang cocok | Data sesuai kata kunci tampil | PASS |
+<img width="1917" height="781" alt="Screenshot 2026-12-27 151013" src="https://github.com/user-attachments/assets/7caa05ff-0269-4b24-8b03-a6e0fdada2ff" />
+
+| AJ-05 | Pencarian barang tidak cocok | Pesan data tidak ditemukan | Perlu verifikasi |
+
+
+Catatan: Tombol Sebelumnya dan Selanjutnya dalam kondisi nonaktif karena jumlah data hanya 3, sedangkan batas data per halaman adalah 10.
+
+## 6. Hasil Pemeriksaan Network
+
+Pemeriksaan dilakukan menggunakan Developer Tools pada browser Google Chrome melalui tab Network dan filter Fetch/XHR.
+
+Request AJAX menggunakan endpoint:
+
+`api/barang-list.php`
+
+Parameter yang digunakan:
+- `q`: kata kunci pencarian.
+- `page`: nomor halaman.
+
+Respons API menggunakan format JSON dengan properti:
+- `success`
+- `data`
+- `pagination`
+- `message`
+
+## 7. Hasil Audit Performa
+
+Audit performa dilakukan pada halaman Barang dan Dashboard menggunakan Lighthouse.
+
+### Hasil Lighthouse
+
+| Halaman | Skor Performance |
+|---|---:|
+| Barang | 100 |
+<img width="682" height="1036" alt="Screenshot 2026-12-27 171433" src="https://github.com/user-attachments/assets/f5abdc7f-4a11-4c61-a5df-203d527c5a1f" />
+
+| Dashboard | 100 |
+<img width="657" height="1090" alt="Screenshot 2026-12-27 172159" src="https://github.com/user-attachments/assets/6c3bafed-25e0-46ca-bc0c-18cb9a1aaf66" />
+
+### Perbandingan Network Sebelum dan Sesudah Optimasi
+
+**Sebelum optimasi**
+
+| Halaman | Requests | Transferred | Resources | Finish |
+|---|---:|---:|---:|---:|
+
+| Barang | 2 | 4.4 kB | 34.9 kB | 114 ms |
+<img width="1917" height="1095" alt="Screenshot 2026-12-27 173246" src="https://github.com/user-attachments/assets/6f3785ba-be9e-43e7-8a7e-45719b7b5759" />
+
+| Dashboard | 2 | 1.6 kB | 32.1 kB | 92 ms |
+
+**Sesudah optimasi**
+
+| Halaman | Requests | Transferred | Resources | Finish |
+|---|---:|---:|---:|---:|
+| Barang | 2 | 4.4 kB | 34.9 kB | 88 ms |
+<img width="1917" height="1093" alt="Screenshot 2026-12-27 173927" src="https://github.com/user-attachments/assets/b79fe632-413c-424e-963e-94fa2b086254" />
+
+| Dashboard | 2 | 1.6 kB | 32.1 kB | 80 ms |
+<img width="1912" height="1095" alt="Screenshot 2026-12-27 175404" src="https://github.com/user-attachments/assets/918301fc-feaf-48f8-b5fb-2a3a4e2ff541" />
+
+### Optimasi yang Dilakukan
+
+Menambahkan konfigurasi cache pada file `.htaccess` menggunakan mod_expires untuk mengatur masa penyimpanan cache file statis seperti gambar, CSS, JavaScript, dan ikon.
+
+Hasil pengukuran menunjukkan waktu Finish lebih singkat setelah optimasi pada pengujian yang dilakukan. Jumlah request dan ukuran transfer tetap sama.
+
+## 8. Debugging dan Perbaikan
+
+Beberapa pemeriksaan dan perbaikan yang dilakukan:
+
+1. Menyesuaikan implementasi pagination dengan struktur class Database yang menggunakan properti koneksi protected.
+2. Membuat endpoint API khusus untuk mengambil data barang.
+3. Menggunakan prepared statement untuk pencarian dan pengambilan data.
+4. Mengintegrasikan Fetch API dengan halaman daftar barang.
+5. Menambahkan penanganan kesalahan request pada JavaScript.
+6. Menambahkan konfigurasi cache file statis pada `.htaccess`.
+
+## 9. Evaluasi Usability
+
+Evaluasi usability dilakukan berdasarkan lima skenario berikut:
+
+| Kode | Skenario |
+|---|---|
+| U-01 | Login ke aplikasi |
+<img width="1917" height="731" alt="Screenshot 2026-12-27 150103" src="https://github.com/user-attachments/assets/01bb6620-9d7b-4524-b297-108ba2b8c114" />
+
+| U-02 | Menemukan halaman daftar barang |
+<img width="1917" height="780" alt="Screenshot 2026-12-27 152736" src="https://github.com/user-attachments/assets/64312530-5ee4-4d0c-87a9-0571cd72a10c" />
+
+| U-03 | Menambahkan barang |
+<img width="1843" height="430" alt="Screenshot 2026-12-27 151242" src="https://github.com/user-attachments/assets/951bbbdd-f228-4384-afa7-89122693e543" />
+<img width="1917" height="797" alt="Screenshot 2026-12-27 151315" src="https://github.com/user-attachments/assets/c5d79018-f395-409b-9967-4f2b8f4e1a68" />
+
+| U-04 | Mengubah data barang |
+<img width="1917" height="372" alt="Screenshot 2026-12-27 151712" src="https://github.com/user-attachments/assets/0a28dbdd-4afe-4dd4-b01a-d9759e0f808c" />
+
+| U-05 | Logout dari aplikasi |
+<img width="1917" height="731" alt="Screenshot 2026-12-27 150103" src="https://github.com/user-attachments/assets/f620f480-2abb-4939-8006-9b728536c986" />
+
+**Hasil evaluasi responden:**
+
+Bagian ini diisi setelah pengujian langsung oleh minimal tiga responden.
+
+| Responden | Keberhasilan Tugas | Waktu | Komentar |
+|---|---|---|---|
+| R1 | Belum diuji | - | - |
+| R2 | Belum diuji | - | - |
+| R3 | Belum diuji | - | - |
+
+Kuesioner menggunakan skala penilaian 1–5 sesuai instruksi modul.
+
+## 10. Kesimpulan
+
+Berdasarkan implementasi dan pengujian yang telah dilakukan, aplikasi Lab10Web berhasil ditambahkan fitur Pagination dan pencarian data barang berbasis AJAX menggunakan Fetch API.
+
+Endpoint API berhasil mengambil data barang dari database dan mengirimkan respons dalam format JSON. Halaman daftar barang dapat menampilkan data dan melakukan pencarian tanpa memuat ulang seluruh halaman.
+
+Audit Lighthouse menunjukkan skor Performance sebesar 100 pada halaman Barang dan Dashboard dalam pengujian yang dilakukan. Optimasi cache juga telah diterapkan melalui konfigurasi `.htaccess`.
+
+Dengan demikian, implementasi utama Praktikum 13 telah dilakukan. Pengujian yang belum dilaksanakan dan evaluasi usability perlu dilengkapi berdasarkan hasil pengujian langsung.
+
+## 11. Lampiran Dokumentasi
+
+Screenshot yang disiapkan:
+
+1. Hasil halaman daftar barang.
+   <img width="1917" height="780" alt="Screenshot 2026-12-27 152736" src="https://github.com/user-attachments/assets/73418bde-90e3-4b8d-986d-260b3b168092" />
+2. Hasil pencarian barang.
+  <img width="1917" height="690" alt="Screenshot 2026-12-27 183326" src="https://github.com/user-attachments/assets/122378af-0692-463f-a89a-41183644b98e" />
+
+3. Hasil pencarian tanpa data.
+  <img width="1917" height="657" alt="Screenshot 2026-12-27 183352" src="https://github.com/user-attachments/assets/857a7db8-3795-44bc-9441-dc1073f3b51b" />
+
+4. Pemeriksaan Network Fetch/XHR.
+   <img width="1915" height="1102" alt="Screenshot 2026-12-27 174151" src="https://github.com/user-attachments/assets/451a5724-d2ab-4aab-b1c9-17d545dff488" />
+
+5. Lighthouse halaman Barang.
+    <img width="682" height="1036" alt="Screenshot 2026-12-27 171433" src="https://github.com/user-attachments/assets/18e64e50-82b2-4f9f-b32a-17124c5efa0d" />
+
+6. Lighthouse halaman Dashboard.
+    <img width="657" height="1090" alt="Screenshot 2026-12-27 172159" src="https://github.com/user-attachments/assets/06f3235c-7080-47e1-8a5c-f43c0a7f584c" />
+
+7. Network sebelum optimasi.
+ <img width="1917" height="1095" alt="Screenshot 2026-12-27 173246" src="https://github.com/user-attachments/assets/38df4b6d-26ef-4b79-b582-2077701ce931" />
+8. Network sesudah optimasi.
+<img width="1917" height="1093" alt="Screenshot 2026-12-27 175010" src="https://github.com/user-attachments/assets/c9ae88e6-d7eb-4aaf-9e44-ae33d9f438bc" />
+
+**Akhir Praktikum 13 – Pemrograman Web**
